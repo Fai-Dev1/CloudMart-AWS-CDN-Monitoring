@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+body{--tone:#ebe6ff;margin:auto;width:min(1200px,92%);background:#fcfbf9;color:#211e2b;font:16px Tahoma,Arial,sans-serif}
+header,footer,.line,aside{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:23px 0;border-bottom:1px solid #dedce3}
+header strong{font:bold 31px Arial;letter-spacing:-1.6px}header span,small{color:#6948be}
+button{font:inherit;font-weight:bold;border:0;border-radius:14px;background:#efedf2;color:inherit;padding:12px 18px;cursor:pointer}
+button:hover{filter:brightness(.94)}
+#bag,#add,.continue{background:#221f2c;color:white}
+#count{background:var(--tone);color:#221f2c;border-radius:25px;padding:3px 9px}
+main{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:6%;margin:5% auto}
+.stage{background:radial-gradient(ellipse at 50% 36%,#ffffff7a,transparent 70%),var(--tone);border-radius:30px;padding:5% 1%;transition:background-color .25s}
+img{display:block;width:100%}
+#hero{filter:drop-shadow(0 25px 15px #24184838)}
+nav{display:flex;gap:12px;margin-top:16px}
+nav button{flex:1;background:white;border:1px solid #dedce3;padding:6px 0 14px;font-size:14px}
+nav img{width:74%;margin:auto;max-width:140px}
+nav button[aria-pressed=true]{outline:2px solid #282435;outline-offset:-2px;background:var(--tone)}
+small{font-weight:bold;font-size:16px}
+h1{text-align:right;font:800 clamp(48px,6vw,86px)/1 Arial;letter-spacing:-3px;margin:18px 0}
+p,li{line-height:1.9;color:#55505d}
+ul{padding-right:20px;margin:24px 0}li::marker{color:#7955c9}
+.line,footer,aside{border-top:1px solid #dedce3;padding:22px 0}
+.line strong{font-size:22px}#add,.continue{width:100%;padding:18px}
+footer{font-size:13px;color:#67616f;flex-wrap:wrap}
+dialog{width:min(94%,460px);border:0;border-radius:22px;padding:24px;color:inherit}
+dialog::backdrop{background:#16122277}
+dialog form:first-child{float:left}aside button{padding:9px 14px}aside b{margin-left:auto}aside img{width:20%}
+@media(max-width:800px){main{display:flex;flex-direction:column;gap:30px;margin:24px auto}article,section{width:100%}header strong{font-size:25px}.line{font-size:14px}nav{gap:7px}.stage{padding:2%}header{padding:14px 0}aside{gap:6px}}

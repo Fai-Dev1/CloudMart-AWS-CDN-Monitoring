@@ -4,6 +4,12 @@ I deployed an Arabic storefront built with HTML, CSS, and JavaScript. Visitors c
 
 ![CloudMart storefront showing the Nova 60 keyboard and color options](screenshots/storefront.png)
 
+## Run locally
+
+Download or clone this repository and open `index.html` in a browser. Keep `images/`, `style.css` and `script.js` beside it. No AWS account or build step is required.
+
+Select a keyboard color, add it to the cart and increase the quantity to two. The total should be SAR 598. The cart resets when you reload the page.
+
 ## Architecture
 
 ```mermaid
