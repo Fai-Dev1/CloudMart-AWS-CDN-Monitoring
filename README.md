@@ -2,13 +2,7 @@
 
 I deployed an Arabic storefront built with HTML, CSS, and JavaScript. Visitors could load the site over HTTPS through CloudFront while direct anonymous requests to S3 returned `AccessDenied`. I also verified that CloudWatch alarms for high traffic and 4xx errors reached my inbox through Amazon SNS.
 
-![CloudMart storefront showing the Nova 60 keyboard and color options](screenshots/storefront.png)
-
-## Run locally
-
-Download or clone this repository and open `index.html` in a browser. Keep `images/`, `style.css` and `script.js` beside it. No AWS account or build step is required.
-
-Select a keyboard color, add it to the cart and increase the quantity to two. The total should be SAR 598. The cart resets when you reload the page.
+[Amazon S3](#amazon-s3) · [Amazon CloudFront](#amazon-cloudfront) · [Amazon CloudWatch](#amazon-cloudwatch) · [Amazon SNS](#amazon-sns)
 
 ## Architecture
 
@@ -21,43 +15,33 @@ flowchart TD
     E --> F[Email subscriber]
 ```
 
-## Delivery and access control
+## Amazon S3
 
-I uploaded the site to S3 in Ohio (`us-east-2`), kept Block Public Access enabled and disabled ACLs. I configured CloudFront Origin Access Control (OAC) and granted the distribution permission to read objects through the bucket policy.
-
-| Test | Observed result |
-| --- | --- |
-| Open the CloudFront URL over HTTPS | The storefront loaded. |
-| Open the unsigned S3 URL for the same `index.html` | S3 returned `AccessDenied`. |
-| Add two keyboards of the same color | The cart showed SAR 598 for two units at SAR 299 each. |
-| Submit an invalidation for `/style.css` | CloudFront accepted the request and displayed `In progress`. |
-
-<details>
-<summary>View the S3 settings, CloudFront origin and access tests</summary>
-
-**S3 objects**
+I stored the HTML, CSS, JavaScript and product images in a private S3 bucket in Ohio (`us-east-2`).
 
 ![HTML, JavaScript, CSS and images in S3](screenshots/objects.png)
 
-**Public access settings**
+I disabled ACLs and kept all four Block Public Access settings enabled.
 
 ![Block all public access enabled](screenshots/public-access.png)
 
-**CloudFront origin**
-
-![Origin access control selected for the S3 origin](screenshots/origin.png)
-
-**Direct access test**
+When I opened the unsigned S3 URL for `index.html`, S3 returned `AccessDenied`.
 
 ![S3 denied the direct request for index.html](screenshots/denied.png)
 
-**Cart test**
+## Amazon CloudFront
 
-![Cart showing two keyboards and a total of SAR 598](screenshots/cart.png)
+I configured Origin Access Control (OAC) so CloudFront could sign requests to S3. The bucket policy granted the distribution permission to read the site files.
 
-</details>
+![Origin access control selected for the S3 origin](screenshots/origin.png)
 
-## CloudWatch monitoring
+I opened the same page through CloudFront over HTTPS. The storefront loaded while direct S3 access remained blocked.
+
+![CloudMart storefront showing the Nova 60 keyboard and color options](screenshots/storefront.png)
+
+I also submitted a cache invalidation for `/style.css`. CloudFront accepted the request and displayed `In progress`.
+
+## Amazon CloudWatch
 
 I reviewed CloudFront metrics in N. Virginia (`us-east-1`). Each alarm used one five-minute period.
 
@@ -71,8 +55,7 @@ All three alarms showed `OK` with actions enabled when I captured the console vi
 
 ![CloudWatch alarm states and thresholds](screenshots/alarms.webp)
 
-<details>
-<summary>View error rates and origin latency</summary>
+### Error rates and origin latency
 
 I compared 4xx, 5xx and total error rates on the same chart.
 
@@ -82,22 +65,27 @@ CloudWatch and CloudFront showed a one-minute p99 origin latency of **433 ms** a
 
 ![CloudWatch OriginLatency chart](screenshots/latency.png)
 
-</details>
+## Amazon SNS
 
-## Email alert verification
-
-I configured `CloudMart-Fai-High-Requests` to publish to the SNS topic `CloudMart-Fai-Alerts` when the alarm enters the `ALARM` state. I confirmed the email subscription and received separate notifications for high request volume and high 4xx error rates on 22 December.
-
-![Inbox showing both CloudMart alarm emails](screenshots/email.webp)
-
-<details>
-<summary>View the alarm action and confirmed SNS subscription</summary>
-
-![CloudWatch action targeting CloudMart-Fai-Alerts](screenshots/action.webp)
+I created the `CloudMart-Fai-Alerts` topic and confirmed my email subscription.
 
 ![Confirmed email subscription on the SNS topic](screenshots/subscription.png)
 
-</details>
+I configured `CloudMart-Fai-High-Requests` to send a notification to that topic when the alarm enters the `ALARM` state.
+
+![CloudWatch action targeting CloudMart-Fai-Alerts](screenshots/action.webp)
+
+On 22 December, I received separate email alerts for high request volume and high 4xx error rates.
+
+![Inbox showing both CloudMart alarm emails](screenshots/email.webp)
+
+## Run locally
+
+Download or clone this repository and open `index.html` in a browser. Keep `images/`, `style.css` and `script.js` beside it. No AWS account or build step is required.
+
+Select a keyboard color, add it to the cart and increase the quantity to two. The total should be SAR 598. The cart resets when you reload the page.
+
+![Cart showing two keyboards and a total of SAR 598](screenshots/cart.png)
 
 ---
 
